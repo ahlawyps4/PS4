@@ -1,101 +1,194 @@
 <!DOCTYPE html>
-<html><head>
+<html>
+<head>
 <meta charset="UTF-8">
-<title>PS4 - PS5 Exploit Host by AHLAWY-PS4</title>
-<link rel="stylesheet" href="style.css">
+<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by Ahlawy-Store</title>
 <style>
-/* ===== Main Page Buttons Only (Ahlawy-Store Glossy Red v2) ===== */
-#menu .btn {
-    position: relative;
-    overflow: hidden;
-    width: 270px;
-    height: 60px;
-    margin: 8px 7px;
-    padding: 0 12px 3px;
-    border: 2px solid #ff7070;
-    border-radius: 16px;
-    background-color: #c40000;
-    background-image: -webkit-linear-gradient(rgba(255,255,255,0.38), rgba(255,255,255,0) 48%), -webkit-linear-gradient(135deg, #ff2b2b, #c40000 55%, #7a0000);
-    background-image: linear-gradient(rgba(255,255,255,0.38), rgba(255,255,255,0) 48%), linear-gradient(135deg, #ff2b2b, #c40000 55%, #7a0000);
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background-color: #070708; }
+body {
+    background-color: #070708;
+    background-image: -webkit-radial-gradient(ellipse at top, rgba(255,0,0,0.22), rgba(255,0,0,0) 55%), -webkit-linear-gradient(#0b0b0d, #050506);
+    background-image: radial-gradient(ellipse at top, rgba(255,0,0,0.22), rgba(255,0,0,0) 55%), linear-gradient(#0b0b0d, #050506);
+    background-repeat: no-repeat;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 18px;
+    text-align: center;
+    padding: 30px 16px 22px;
+}
+.container { max-width: 860px; margin: 0 auto; }
+.badge {
+    display: inline-block;
+    padding: 9px 24px;
+    border: 1px solid #ff2a2a;
+    border-radius: 999px;
+    background-color: rgba(255,0,0,0.08);
+    color: #ff5252;
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: 0px;
-    text-shadow: 0 2px 3px rgba(0,0,0,0.55);
-    cursor: pointer;
-    box-shadow: 0 10px 22px rgba(0,0,0,0.55), 0 0 18px rgba(255,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -4px 0 rgba(0,0,0,0.35);
-    -webkit-transition: all 0.25s ease;
-    transition: all 0.25s ease;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px rgba(255,0,0,0.35);
 }
-#menu .btn::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -90%;
-    width: 45%;
-    height: 100%;
-    pointer-events: none;
-    background-image: -webkit-linear-gradient(105deg, transparent, rgba(255,255,255,0.5), transparent);
-    background-image: linear-gradient(105deg, transparent, rgba(255,255,255,0.5), transparent);
-    -webkit-transform: skewX(-20deg);
-    transform: skewX(-20deg);
-    -webkit-transition: left 0.55s ease;
-    transition: left 0.55s ease;
+.pulse {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background-color: #ff2222;
+    margin-right: 9px;
+    box-shadow: 0 0 10px #ff2222;
 }
-#menu .btn:hover, #menu .btn:focus {
-    background-color: #e00000;
-    background-image: -webkit-linear-gradient(rgba(255,255,255,0.42), rgba(255,255,255,0) 48%), -webkit-linear-gradient(135deg, #ff4747, #e00000 55%, #990000);
-    background-image: linear-gradient(rgba(255,255,255,0.42), rgba(255,255,255,0) 48%), linear-gradient(135deg, #ff4747, #e00000 55%, #990000);
-    border-color: #ffb3b3;
+.main-title {
+    font-size: 46px;
+    letter-spacing: 2px;
+    margin: 20px 0 8px;
+    text-shadow: 0 0 22px rgba(255,0,0,0.35), 0.1em 0.1em 0.2em black;
+}
+.main-title .red { color: #ff2222; }
+.subtitle { color: #aaaaaa; font-size: 16px; letter-spacing: 1px; }
+.divider {
+    width: 190px; height: 3px;
+    border-radius: 2px;
+    background: -webkit-linear-gradient(left, transparent, #ff1a1a, transparent);
+    background: linear-gradient(90deg, transparent, #ff1a1a, transparent);
+    margin: 16px auto;
+}
+.fw-row { margin: 6px 0 20px; }
+.chip {
+    display: inline-block;
+    margin: 4px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: #141414;
+    border: 1px solid #2c2c2c;
     color: #ffffff;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.6), 0 0 30px rgba(255,30,30,0.8), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -4px 0 rgba(0,0,0,0.35);
-    -webkit-transform: translateY(-3px) scale(1.05);
-    transform: translateY(-3px) scale(1.05);
+    font-size: 15px;
 }
-#menu .btn:focus {
-    outline: 3px solid rgba(255,255,255,0.9);
-    outline-offset: 3px;
+.chip b { color: #ff5555; }
+.chip span { color: #cccccc; }
+.status-card {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    padding: 24px 20px 22px;
+    border-radius: 16px;
+    background-color: #101010;
+    background-image: -webkit-linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    background-image: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,42,42,0.45);
+    box-shadow: 0 0 35px rgba(255,0,0,0.18);
 }
-#menu .btn:hover::before, #menu .btn:focus::before {
-    left: 140%;
+.status-label {
+    color: #888888;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
 }
-#menu .btn:active {
-    -webkit-transform: translateY(1px) scale(0.98);
-    transform: translateY(1px) scale(0.98);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.6), 0 0 14px rgba(255,30,30,0.55), inset 0 3px 8px rgba(0,0,0,0.45);
+#msgs {
+    font-size: 27px;
+    line-height: 1.5;
+    min-height: 82px;
+    margin: 12px 0 16px;
+    color: #ffffff;
+    text-shadow: 0.1em 0.1em 0.2em black;
+}
+.loadbar {
+    height: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    border-radius: 6px;
+    background-color: #1c1c1c;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+}
+.loadbar-fill {
+    height: 100%;
+    width: 40%;
+    background: -webkit-linear-gradient(left, #7a0000, #ff1a1a, #ff6b6b);
+    background: linear-gradient(90deg, #7a0000, #ff1a1a, #ff6b6b);
+}
+.meta { color: #777777; font-size: 13px; letter-spacing: 1px; margin-top: 14px; }
+.footer { color: #999999; font-size: 14px; line-height: 1.9; }
+.footer a { color: #ff3b3b; text-decoration: none; font-weight: bold; }
+.thanks { font-size: 13px; color: #777777; }
+@media (max-width: 600px) {
+    .main-title { font-size: 31px; }
+    #msgs { font-size: 21px; }
 }
 </style>
 </head>
 <body>
-<h1 id="msgs">PS4 Exploit Host by AHLAWY-PS4</h1>
-
-<hr>
-<br>
-<div id="menu">
-<h1 style="font-size: 21px;color: yellow;">Select Your Firmware</h1>
-<a href="505goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by AHLAWY-PS4'"> 5.05 FW GoldHEN </button></a>
-<a href="505/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.0'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 5.05 FW v2.0 </button></a>
-<br>
-<a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 6.72 FW GoldHEN </button></a>
-<a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 6.72 FW v3.0 </button></a>
-<a href="702/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 7.02 FW Host v1.4'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 7.02 FW v1.4 </button></a>
-<a href="75x/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 7.50 - 7.55 FW Host v1.5'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 7.50 - 7.55 FW v1.5 </button></a>
-<br>
-<a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 9.00 FW GoldHEN </button></a>
-<a href="PSFree/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 USB تفعيل تلقائى بدون'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 9.00 تفعيل تلقائى </button></a>
-<a href="960/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.60 USB تفعيل تلقائى بدون'" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> 9.60 تفعيل تلقائى </button></a>
-<br>
-<a href="All-FW/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 All-FW تفعيل تلقائى '" onmouseout="msgs.innerHTML='PS4 - PS5 Exploit Host by AHLAWY-PS4'"> PS4 All-FW تفعيل تلقائى </button></a>
-
-
-<h1>Designed by:<a href="https://www.facebook.com/profile.php?id=61562998574429" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@AHLAWY-PS4</a>{ للتواصل فون او واتس  01018251103 }</h1>
-</div>
-<h2>قائمة العاب سوفت 5.05 & 6.72 & 9.00 & 11.00:<a href="https://wa.me/c/201018251103" style="color: #f31414;margin-left: 10px;margin-right: 10px;">List of games</a>{ للتواصل فون او واتس  01018251103 }</h1>
-</div>
-
 <script>
-// فقط تحديث الرسالة عند تمرير المؤشر
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+}
+
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
+        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+    });
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+    }
+}
 </script>
+<div class="container">
+    <div class="badge"><span class="pulse"></span>Ahlawy-Store</div>
+    <h1 class="main-title">PS4 <span class="red">GOLDHEN</span> HOST</h1>
+    <p class="subtitle">All Firmware &bull; Auto-Detect</p>
+    <div class="divider"></div>
+    <div class="fw-row">
+        <span class="chip"><b>FW 5.05</b></span>
+        <span class="chip"><b>FW 7.00 - 8.52</b></span>
+        <span class="chip"><b>FW 9.00 - 14.02</b></span>
+    </div>
+    <div class="status-card">
+        <div class="status-label">Status</div>
+        <h1 id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</h1>
+        <div class="loadbar"><div class="loadbar-fill"></div></div>
+        <p class="meta">خلي المتصفح مفتوح لحد ما يخلص التحميل</p>
+    </div>
+    <div class="footer">
+        <p class="thanks">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</p>
+        <p>Designed by:<a href="https://www.facebook.com/profile.php?id=61562998574429" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Ahlawy-Store</a>{ للتواصل فون او واتس <a href="https://wa.me/c/201018251103">01018251103</a> }</p>
+    </div>
+</div>
 </body>
 </html>

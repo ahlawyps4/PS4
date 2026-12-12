@@ -1,11 +1,11 @@
-CACHE MANIFEST
-# Ahlawy-Store Neon Design v2 - force cache update 
+CACHE MANIFEST 
 
 CACHE: 
 ../style.css
+../waves.svg
 goldhen_2.4b18.14.bin
 index.html
-505/exploit.js
+505\exploit.js
 
 NETWORK: 
 * 

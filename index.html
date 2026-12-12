@@ -1,7 +1,71 @@
 <!DOCTYPE html>
 <html><head>
+<meta charset="UTF-8">
 <title>PS4 - PS5 Exploit Host by AHLAWY-PS4</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* ===== Main Page Buttons Only (Ahlawy-Store Glossy Red v2) ===== */
+#menu .btn {
+    position: relative;
+    overflow: hidden;
+    width: 270px;
+    height: 60px;
+    margin: 8px 7px;
+    padding: 0 12px 3px;
+    border: 2px solid #ff7070;
+    border-radius: 16px;
+    background-color: #c40000;
+    background-image: -webkit-linear-gradient(rgba(255,255,255,0.38), rgba(255,255,255,0) 48%), -webkit-linear-gradient(135deg, #ff2b2b, #c40000 55%, #7a0000);
+    background-image: linear-gradient(rgba(255,255,255,0.38), rgba(255,255,255,0) 48%), linear-gradient(135deg, #ff2b2b, #c40000 55%, #7a0000);
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0px;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.55);
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.55), 0 0 18px rgba(255,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -4px 0 rgba(0,0,0,0.35);
+    -webkit-transition: all 0.25s ease;
+    transition: all 0.25s ease;
+}
+#menu .btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -90%;
+    width: 45%;
+    height: 100%;
+    pointer-events: none;
+    background-image: -webkit-linear-gradient(105deg, transparent, rgba(255,255,255,0.5), transparent);
+    background-image: linear-gradient(105deg, transparent, rgba(255,255,255,0.5), transparent);
+    -webkit-transform: skewX(-20deg);
+    transform: skewX(-20deg);
+    -webkit-transition: left 0.55s ease;
+    transition: left 0.55s ease;
+}
+#menu .btn:hover, #menu .btn:focus {
+    background-color: #e00000;
+    background-image: -webkit-linear-gradient(rgba(255,255,255,0.42), rgba(255,255,255,0) 48%), -webkit-linear-gradient(135deg, #ff4747, #e00000 55%, #990000);
+    background-image: linear-gradient(rgba(255,255,255,0.42), rgba(255,255,255,0) 48%), linear-gradient(135deg, #ff4747, #e00000 55%, #990000);
+    border-color: #ffb3b3;
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.6), 0 0 30px rgba(255,30,30,0.8), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -4px 0 rgba(0,0,0,0.35);
+    -webkit-transform: translateY(-3px) scale(1.05);
+    transform: translateY(-3px) scale(1.05);
+}
+#menu .btn:focus {
+    outline: 3px solid rgba(255,255,255,0.9);
+    outline-offset: 3px;
+}
+#menu .btn:hover::before, #menu .btn:focus::before {
+    left: 140%;
+}
+#menu .btn:active {
+    -webkit-transform: translateY(1px) scale(0.98);
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6), 0 0 14px rgba(255,30,30,0.55), inset 0 3px 8px rgba(0,0,0,0.45);
+}
+</style>
 </head>
 <body>
 <h1 id="msgs">PS4 Exploit Host by AHLAWY-PS4</h1>

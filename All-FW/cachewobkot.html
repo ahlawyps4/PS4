@@ -1,8 +1,130 @@
 <!DOCTYPE html>
 <html manifest="wobkot.manifest">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
-<link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by Ahlawy-Store</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background-color: #070708; }
+body {
+    background-color: #070708;
+    background-image: -webkit-radial-gradient(ellipse at top, rgba(255,0,0,0.22), rgba(255,0,0,0) 55%), -webkit-linear-gradient(#0b0b0d, #050506);
+    background-image: radial-gradient(ellipse at top, rgba(255,0,0,0.22), rgba(255,0,0,0) 55%), linear-gradient(#0b0b0d, #050506);
+    background-repeat: no-repeat;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    padding: 30px 16px 22px;
+}
+.container { max-width: 860px; margin: 0 auto; }
+.badge {
+    display: inline-block;
+    padding: 9px 24px;
+    border: 1px solid #ff2a2a;
+    border-radius: 999px;
+    background-color: rgba(255,0,0,0.08);
+    color: #ff5252;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px rgba(255,0,0,0.35);
+}
+.pulse {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background-color: #ff2222;
+    margin-right: 9px;
+    box-shadow: 0 0 10px #ff2222;
+    -webkit-animation: blink 1.2s infinite;
+    animation: blink 1.2s infinite;
+}
+@-webkit-keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+.main-title {
+    font-size: 46px;
+    letter-spacing: 2px;
+    margin: 20px 0 8px;
+    text-shadow: 0 0 22px rgba(255,0,0,0.35), 0.1em 0.1em 0.2em black;
+}
+.main-title .red { color: #ff2222; }
+.subtitle { color: #aaaaaa; font-size: 16px; letter-spacing: 1px; }
+.divider {
+    width: 190px; height: 3px;
+    border-radius: 2px;
+    background: -webkit-linear-gradient(left, transparent, #ff1a1a, transparent);
+    background: linear-gradient(90deg, transparent, #ff1a1a, transparent);
+    margin: 16px auto;
+}
+.fw-row { margin: 6px 0 20px; }
+.chip {
+    display: inline-block;
+    margin: 4px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: #141414;
+    border: 1px solid #2c2c2c;
+    color: #ffffff;
+    font-size: 15px;
+}
+.chip b { color: #ff5555; }
+.chip.active { background-color: #3d0000; border-color: #ff2222; box-shadow: 0 0 16px rgba(255,0,0,0.4); }
+.status-card {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    padding: 24px 20px 22px;
+    border-radius: 16px;
+    background-color: #101010;
+    background-image: -webkit-linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    background-image: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,42,42,0.45);
+    box-shadow: 0 0 35px rgba(255,0,0,0.18);
+}
+.status-label {
+    color: #888888;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+#msgs {
+    font-size: 27px;
+    line-height: 1.5;
+    min-height: 82px;
+    margin: 12px 0 16px;
+    color: #ffffff;
+    text-shadow: 0.1em 0.1em 0.2em black;
+}
+.loadbar {
+    height: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    border-radius: 6px;
+    background-color: #1c1c1c;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+}
+.loadbar-fill {
+    height: 100%;
+    width: 40%;
+    background: -webkit-linear-gradient(left, #7a0000, #ff1a1a, #ff6b6b);
+    background: linear-gradient(90deg, #7a0000, #ff1a1a, #ff6b6b);
+    -webkit-animation: loadslide 1.3s ease-in-out infinite alternate;
+    animation: loadslide 1.3s ease-in-out infinite alternate;
+}
+@-webkit-keyframes loadslide { from { margin-left: 0; } to { margin-left: 60%; } }
+@keyframes loadslide { from { margin-left: 0; } to { margin-left: 60%; } }
+.meta { color: #777777; font-size: 13px; letter-spacing: 1px; margin-top: 14px; }
+.footer { color: #999999; font-size: 14px; line-height: 1.9; }
+.footer a { color: #ff3b3b; text-decoration: none; font-weight: bold; }
+.thanks { font-size: 13px; color: #777777; }
+@media (max-width: 600px) {
+    .main-title { font-size: 31px; }
+    #msgs { font-size: 21px; }
+}
+</style>
 </head>
 <body>
 <script>
@@ -14,10 +136,26 @@ window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
 window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
+<div class="container">
+    <div class="badge"><span class="pulse"></span>Ahlawy-Store</div>
+    <h1 class="main-title">PS4 <span class="red">GOLDHEN</span> HOST</h1>
+    <p class="subtitle">Installing Offline Cache &bull; FW 9.00 - 14.02</p>
+    <div class="divider"></div>
+    <div class="fw-row">
+        <span class="chip"><b>FW 5.05</b></span>
+        <span class="chip"><b>FW 7.00 - 8.52</b></span>
+        <span class="chip active"><b>FW 9.00 - 14.02</b></span>
+    </div>
+    <div class="status-card">
+        <div class="status-label">Cache Installation</div>
+        <h1 id="msgs">Starting Cache Installation...</h1>
+        <div class="loadbar"><div class="loadbar-fill"></div></div>
+        <p class="meta">متقفلش المتصفح لحد ما التثبيت يخلص</p>
+    </div>
+    <div class="footer">
+        <p class="thanks">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</p>
+        <p>Designed by:<a href="https://www.facebook.com/profile.php?id=61562998574429" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Ahlawy-Store</a>{ للتواصل فون او واتس <a href="https://wa.me/c/201018251103">01018251103</a> }</p>
+    </div>
+</div>
 </body>
 </html>
